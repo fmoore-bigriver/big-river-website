@@ -70,19 +70,8 @@
   .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 26px;padding-top:12px;padding-bottom:12px}
   .wordmark{line-height:0;text-decoration:none;flex:none}
   .wordmark img{height:56px;width:auto;display:block}
-  .nav-right{display:flex;align-items:center;gap:16px;margin-left:auto}
-  .menu-toggle{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:8px;color:#fff;font:inherit;font-weight:700;font-size:.95rem;padding:10px 14px;cursor:pointer;min-height:44px}
-  .menu-toggle:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.7)}
-  .menu-toggle:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
-  .menu-icon{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:22px;flex:none}
-  .menu-icon span{display:block;height:2px;width:22px;background:#fff;border-radius:2px;transition:transform .18s ease,opacity .18s ease}
-  .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2){opacity:0}
-  .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  @media (prefers-reduced-motion: reduce){ .menu-icon span{transition:none} }
-  /* Tab panel — hidden until the menu button is tapped */
+  /* Tab panel — always visible */
   .tab-panel{border-top:1px solid rgba(255,255,255,.14);background:#0A243C}
-  .tab-panel[hidden]{display:none}
   .tab-panel .wrap{display:block;padding-top:0;padding-bottom:0}
   .tab-list{display:flex;flex-wrap:wrap;gap:2px}
   .tab-list a{flex:1 1 auto;text-align:center;color:#DCE6EF;text-decoration:none;font-weight:600;font-size:1rem;padding:15px 18px 12px;border-bottom:3px solid transparent;background:transparent;white-space:nowrap}
@@ -400,10 +389,9 @@
     section.blk{padding:46px 0}
   }
   @media (max-width:640px){
-    .tab-list{flex-direction:column;gap:0;padding:6px 0}
-    .tab-list a{flex:none;text-align:left;padding:13px 10px 13px 14px;border-bottom:1px solid rgba(255,255,255,.10);border-left:3px solid transparent;white-space:normal}
-    .tab-list a:last-child{border-bottom:0}
-    .tab-list a.active{border-bottom-color:rgba(255,255,255,.10);border-left-color:var(--gold-bright)}
+    .tab-list{flex-wrap:wrap;gap:0;padding:2px 0}
+    .tab-list a{flex:1 1 auto;text-align:center;padding:10px 8px 8px;font-size:.92rem;border-bottom:3px solid transparent;white-space:normal}
+    .tab-list a.active{border-bottom-color:var(--gold-bright)}
   }
   @media (max-width:520px){
     .steps{grid-template-columns:1fr}
@@ -418,14 +406,8 @@
 <header class="site-nav">
   <div class="wrap">
     <a class="wordmark" href="#/" aria-label="Big River Strategic Advisors — home"><img src="images/img-05.png" alt="Big River Strategic Advisors" /></a>
-    <div class="nav-right">
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="tabPanel" aria-label="Open menu — see the other pages">
-        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        Menu
-      </button>
-    </div>
   </div>
-  <div class="tab-panel" id="tabPanel" hidden>
+  <div class="tab-panel" id="tabPanel">
     <div class="wrap">
       <nav class="tab-list" aria-label="Site navigation">
         <a href="#/" data-nav="home">Home</a>
@@ -1993,34 +1975,7 @@
       'act-like-businesses': 'Now\u2019s the Time for Law Firms to Act More like Businesses — Big River Strategic Advisors',
       'chief-client-listening-officer': 'Should Your Firm Have a Chief Client Listening Officer? — Big River Strategic Advisors'
     };
-    var menuToggle = document.getElementById('menuToggle');
-    var tabPanel = document.getElementById('tabPanel');
-    function setMenu(open){
-      if (!menuToggle || !tabPanel) return;
-      tabPanel.hidden = !open;
-      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu — see the other pages');
-    }
-    function closeMenu(){ setMenu(false); }
-    if (menuToggle && tabPanel) {
-      menuToggle.addEventListener('click', function(){
-        setMenu(tabPanel.hidden);
-      });
-      tabPanel.addEventListener('click', function(ev){
-        if (ev.target.closest && ev.target.closest('a')) closeMenu();
-      });
-      document.addEventListener('keydown', function(ev){
-        if (ev.key === 'Escape' && tabPanel && !tabPanel.hidden) {
-          closeMenu();
-          menuToggle.focus();
-        }
-      });
-      document.addEventListener('click', function(ev){
-        if (!tabPanel.hidden && !ev.target.closest('.site-nav')) closeMenu();
-      });
-    }
     function route(){
-      closeMenu();
       var hash = location.hash.replace(/^#\/?/, '');
       var parts = hash.split('/');
       var page = 'home', nav = 'home';
